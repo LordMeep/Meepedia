@@ -1,0 +1,28 @@
+# Build output
+build/
+out/
+bin/
+.gradle/
+run/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local stuff that never belongs in the repo
+_to_delete/
+*.log
+logs/
+*.env
+
+# The MeepOS jar Meepedia builds against (download it from the MeepOS releases)
+libs/*.jar

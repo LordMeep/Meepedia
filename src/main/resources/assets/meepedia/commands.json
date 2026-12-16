@@ -1,0 +1,2274 @@
+{
+ "categories": [
+  [
+   "world",
+   "World & time"
+  ],
+  [
+   "players",
+   "Players"
+  ],
+  [
+   "moving",
+   "Moving around"
+  ],
+  [
+   "entities",
+   "Mobs & entities"
+  ],
+  [
+   "building",
+   "Building"
+  ],
+  [
+   "finding",
+   "Finding things"
+  ],
+  [
+   "chat",
+   "Chat & messages"
+  ],
+  [
+   "server",
+   "Server & admin"
+  ],
+  [
+   "technical",
+   "Technical"
+  ]
+ ],
+ "commands": [
+  {
+   "name": "time",
+   "cat": "world",
+   "op": 2,
+   "desc": "Changes or checks the time of day.",
+   "tasks": [
+    "make it day",
+    "make it night",
+    "skip the night",
+    "set time",
+    "morning",
+    "midnight",
+    "check the time"
+   ],
+   "args": {
+    "time": "The time|A number of ticks, or with a unit: 1d (day), 30s, 100t"
+   },
+   "ex": [
+    [
+     "/time set day",
+     "Morning, the sun rises"
+    ],
+    [
+     "/time set night",
+     "Night, monsters come out"
+    ],
+    [
+     "/time add 6000",
+     "Jump ahead a quarter day"
+    ],
+    [
+     "/time query daytime",
+     "Shows the time of day in ticks"
+    ]
+   ],
+   "notes": [
+    "A Minecraft day is 24000 ticks, that's 20 minutes.",
+    "day = 1000, noon = 6000, night = 13000, midnight = 18000."
+   ],
+   "related": [
+    "weather",
+    "gamerule",
+    "tick"
+   ],
+   "popular": "Make it day"
+  },
+  {
+   "name": "weather",
+   "cat": "world",
+   "op": 2,
+   "desc": "Changes the weather: clear, rain or thunder.",
+   "tasks": [
+    "stop rain",
+    "stop the rain",
+    "make it rain",
+    "thunderstorm",
+    "clear weather",
+    "sunny"
+   ],
+   "args": {
+    "duration": "How long|Ticks or a time like 10m. Leave it out for a random length"
+   },
+   "ex": [
+    [
+     "/weather clear",
+     "Stops rain and thunder"
+    ],
+    [
+     "/weather rain 10m",
+     "Rain for 10 minutes"
+    ],
+    [
+     "/weather thunder",
+     "Thunderstorm"
+    ]
+   ],
+   "notes": [
+    "In snowy biomes, rain falls as snow."
+   ],
+   "related": [
+    "time",
+    "gamerule"
+   ],
+   "popular": "Stop the rain"
+  },
+  {
+   "name": "gamerule",
+   "cat": "world",
+   "op": 2,
+   "desc": "Changes the rules of the world, like keeping your items when you die.",
+   "tasks": [
+    "keep inventory",
+    "keep items when you die",
+    "stop fire spread",
+    "no mob griefing",
+    "stop day night cycle",
+    "always day",
+    "stop weather",
+    "disable fall damage",
+    "show coordinates"
+   ],
+   "args": {
+    "value": "New value|true or false, or a number, depending on the rule"
+   },
+   "ex": [
+    [
+     "/gamerule keep_inventory true",
+     "Keep your items and XP when you die"
+    ],
+    [
+     "/gamerule advance_time false",
+     "Stop the sun where it is"
+    ],
+    [
+     "/gamerule mob_griefing false",
+     "Creepers and endermen don't break blocks"
+    ]
+   ],
+   "notes": [
+    "Leave out the value to see the current setting."
+   ],
+   "related": [
+    "time",
+    "weather",
+    "difficulty"
+   ],
+   "popular": "Keep items when you die"
+  },
+  {
+   "name": "difficulty",
+   "cat": "world",
+   "op": 2,
+   "desc": "Changes the difficulty: peaceful, easy, normal or hard.",
+   "tasks": [
+    "peaceful",
+    "change difficulty",
+    "hard mode",
+    "no monsters"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/difficulty peaceful",
+     "No hostile mobs, hunger doesn't drop"
+    ],
+    [
+     "/difficulty hard",
+     "More damage and hunger"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "gamerule",
+    "gamemode"
+   ]
+  },
+  {
+   "name": "worldborder",
+   "cat": "world",
+   "op": 2,
+   "desc": "Sets how big the world is: an edge that players can't pass.",
+   "tasks": [
+    "world border",
+    "limit world size",
+    "make world smaller",
+    "map border"
+   ],
+   "args": {
+    "distance": "Size|Width of the border in blocks",
+    "time": "How long|Seconds to grow or shrink to the new size"
+   },
+   "ex": [
+    [
+     "/worldborder set 1000",
+     "A 1000 × 1000 world"
+    ],
+    [
+     "/worldborder center 0 0",
+     "Center it on 0, 0"
+    ],
+    [
+     "/worldborder set 2000 3600",
+     "Grow to 2000 over an hour"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "setworldspawn"
+   ]
+  },
+  {
+   "name": "tick",
+   "cat": "world",
+   "op": 3,
+   "desc": "Controls the game speed: freeze, step or speed up the world.",
+   "tasks": [
+    "freeze time",
+    "speed up the game",
+    "slow motion",
+    "freeze the world",
+    "game speed"
+   ],
+   "args": {
+    "rate": "Ticks per second|20 is normal speed"
+   },
+   "ex": [
+    [
+     "/tick freeze",
+     "Freezes mobs, plants and redstone"
+    ],
+    [
+     "/tick rate 40",
+     "Runs the game twice as fast"
+    ],
+    [
+     "/tick unfreeze",
+     "Back to normal"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "time"
+   ]
+  },
+  {
+   "name": "setworldspawn",
+   "cat": "world",
+   "op": 2,
+   "desc": "Sets where new players and players without a bed spawn.",
+   "tasks": [
+    "set world spawn",
+    "change spawn",
+    "move spawn"
+   ],
+   "args": {
+    "pos": "Where|Coordinates, ~ ~ ~ is where you stand"
+   },
+   "ex": [
+    [
+     "/setworldspawn",
+     "Spawn is now where you stand"
+    ],
+    [
+     "/setworldspawn 0 64 0",
+     "Spawn at these coordinates"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "spawnpoint",
+    "worldborder"
+   ]
+  },
+  {
+   "name": "fillbiome",
+   "cat": "world",
+   "op": 2,
+   "desc": "Changes the biome in an area.",
+   "tasks": [
+    "change biome",
+    "set biome",
+    "make it snow biome"
+   ],
+   "args": {
+    "from": "First corner|Coordinates of one corner",
+    "to": "Other corner|Coordinates of the opposite corner",
+    "biome": "Biome|The new biome, like minecraft:desert"
+   },
+   "ex": [
+    [
+     "/fillbiome ~-10 ~-5 ~-10 ~10 ~5 ~10 minecraft:cherry_grove",
+     "Turns the area around you into a cherry grove"
+    ]
+   ],
+   "notes": [
+    "You may need to rejoin to see new grass and water colors."
+   ],
+   "related": [
+    "fill",
+    "locate"
+   ]
+  },
+  {
+   "name": "forceload",
+   "cat": "world",
+   "op": 2,
+   "desc": "Keeps chunks loaded even when no player is near.",
+   "tasks": [
+    "keep chunks loaded",
+    "chunk loader",
+    "farm keeps running"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/forceload add ~ ~",
+     "Keeps your current chunk loaded"
+    ],
+    [
+     "/forceload query",
+     "Lists loaded chunks here"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "tick"
+   ]
+  },
+  {
+   "name": "gamemode",
+   "cat": "players",
+   "op": 2,
+   "desc": "Switches between Survival, Creative, Adventure and Spectator.",
+   "tasks": [
+    "creative mode",
+    "survival mode",
+    "spectator mode",
+    "switch game mode",
+    "fly",
+    "adventure mode"
+   ],
+   "args": {
+    "gamemode": "Game mode|survival, creative, adventure or spectator",
+    "target": "Who|A player name, or @s you, @p nearest, @a everyone, @e all entities"
+   },
+   "ex": [
+    [
+     "/gamemode creative",
+     "Creative for yourself"
+    ],
+    [
+     "/gamemode survival @a",
+     "Everyone back to Survival"
+    ],
+    [
+     "/gamemode spectator",
+     "Fly through walls"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "defaultgamemode",
+    "difficulty"
+   ],
+   "popular": "Switch to Creative"
+  },
+  {
+   "name": "give",
+   "cat": "players",
+   "op": 2,
+   "desc": "Gives items to one or more players, straight into their inventory.",
+   "tasks": [
+    "give items",
+    "get items",
+    "spawn items",
+    "give diamonds",
+    "get an enchanted sword",
+    "cheat items"
+   ],
+   "args": {
+    "targets": "Who gets the items|A player name, or @s you, @p nearest, @a everyone",
+    "item": "Which item|Its ID, like diamond. Extras like enchantments go in [ ] right after it",
+    "count": "How many|Leave it out for 1. Extra stacks drop at the player’s feet"
+   },
+   "ex": [
+    [
+     "/give @s diamond 64",
+     "64 diamonds for yourself"
+    ],
+    [
+     "/give @a cooked_beef 16",
+     "Food for everyone online"
+    ],
+    [
+     "/give @p diamond_pickaxe[enchantments={efficiency:5}]",
+     "An Efficiency V pickaxe for the nearest player"
+    ]
+   ],
+   "notes": [
+    "If the inventory is full, the rest drops on the ground.",
+    "Find any item’s ID on its Meepedia page."
+   ],
+   "related": [
+    "clear",
+    "item",
+    "enchant",
+    "loot",
+    "summon"
+   ],
+   "popular": "Give yourself items"
+  },
+  {
+   "name": "clear",
+   "cat": "players",
+   "op": 2,
+   "desc": "Removes items from a player's inventory.",
+   "tasks": [
+    "clear inventory",
+    "delete items",
+    "remove items",
+    "empty inventory"
+   ],
+   "args": {
+    "targets": "Who|A player name, or @s you, @p nearest, @a everyone, @e all entities",
+    "item": "Which item|Leave it out to remove everything",
+    "maxCount": "How many|Leave it out to remove all of them"
+   },
+   "ex": [
+    [
+     "/clear",
+     "Empties your whole inventory"
+    ],
+    [
+     "/clear @s dirt",
+     "Removes all your dirt"
+    ],
+    [
+     "/clear @s dirt 0",
+     "Only counts your dirt, removes nothing"
+    ]
+   ],
+   "notes": [
+    "This can't be undone."
+   ],
+   "related": [
+    "give",
+    "item"
+   ]
+  },
+  {
+   "name": "effect",
+   "cat": "players",
+   "op": 2,
+   "desc": "Gives or removes status effects like Speed or Night Vision.",
+   "tasks": [
+    "night vision",
+    "speed",
+    "give effect",
+    "remove effects",
+    "invisibility",
+    "haste",
+    "regeneration",
+    "cure poison"
+   ],
+   "args": {
+    "targets": "Who|A player name, or @s you, @p nearest, @a everyone, @e all entities",
+    "effect": "Which effect|Like minecraft:night_vision",
+    "seconds": "How long|Seconds, or 'infinite'",
+    "amplifier": "Strength|0 = level I, 1 = level II …",
+    "hideParticles": "Hide particles|true hides the swirls"
+   },
+   "ex": [
+    [
+     "/effect give @s night_vision infinite 0 true",
+     "See in the dark, forever, no particles"
+    ],
+    [
+     "/effect give @s speed 60 1",
+     "Speed II for a minute"
+    ],
+    [
+     "/effect clear @s",
+     "Removes all effects"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "attribute",
+    "give"
+   ]
+  },
+  {
+   "name": "enchant",
+   "cat": "players",
+   "op": 2,
+   "desc": "Enchants the item in a player's hand.",
+   "tasks": [
+    "enchant item",
+    "add enchantment",
+    "sharpness",
+    "enchant sword"
+   ],
+   "args": {
+    "targets": "Who|A player name, or @s you, @p nearest, @a everyone, @e all entities",
+    "enchantment": "Which enchantment|Like minecraft:sharpness",
+    "level": "Level|Only up to the normal maximum"
+   },
+   "ex": [
+    [
+     "/enchant @s sharpness 5",
+     "Sharpness V on the item in your hand"
+    ],
+    [
+     "/enchant @s mending",
+     "Mending"
+    ]
+   ],
+   "notes": [
+    "Only works if the enchantment fits the item. For higher levels use /give with [enchantments=…]."
+   ],
+   "related": [
+    "give",
+    "item"
+   ]
+  },
+  {
+   "name": "experience",
+   "cat": "players",
+   "op": 2,
+   "desc": "Gives, takes or checks experience points and levels.",
+   "tasks": [
+    "give xp",
+    "add levels",
+    "experience",
+    "xp levels",
+    "check xp"
+   ],
+   "args": {
+    "targets": "Who|A player name, or @s you, @p nearest, @a everyone, @e all entities",
+    "amount": "How much|Points, or levels if you add 'levels'"
+   },
+   "ex": [
+    [
+     "/experience add @s 30 levels",
+     "30 levels for yourself"
+    ],
+    [
+     "/experience set @s 0 levels",
+     "Resets your levels"
+    ],
+    [
+     "/xp query @s levels",
+     "Shows your level"
+    ]
+   ],
+   "notes": [
+    "/xp is the short form."
+   ],
+   "related": [
+    "give",
+    "effect"
+   ]
+  },
+  {
+   "name": "spawnpoint",
+   "cat": "players",
+   "op": 2,
+   "desc": "Sets where a player respawns after dying.",
+   "tasks": [
+    "set spawn",
+    "set my spawn",
+    "respawn point",
+    "spawn here"
+   ],
+   "args": {
+    "targets": "Who|A player name, or @s you, @p nearest, @a everyone, @e all entities",
+    "pos": "Where|Coordinates, leave it out for where the player stands"
+   },
+   "ex": [
+    [
+     "/spawnpoint",
+     "You respawn where you stand now"
+    ],
+    [
+     "/spawnpoint @a 0 64 0",
+     "Everyone respawns at 0 64 0"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "setworldspawn",
+    "tp"
+   ],
+   "popular": "Set your spawn here"
+  },
+  {
+   "name": "kill",
+   "cat": "players",
+   "op": 2,
+   "desc": "Kills players or mobs instantly.",
+   "tasks": [
+    "kill mobs",
+    "kill all",
+    "die",
+    "remove entities",
+    "kill items on the ground",
+    "clear lag"
+   ],
+   "args": {
+    "targets": "Who|Leave it out for yourself. @e[type=item] removes dropped items"
+   },
+   "ex": [
+    [
+     "/kill @e[type=item]",
+     "Removes all dropped items"
+    ],
+    [
+     "/kill @e[type=zombie,distance=..30]",
+     "Zombies within 30 blocks"
+    ],
+    [
+     "/kill",
+     "Kills yourself"
+    ]
+   ],
+   "notes": [
+    "@e alone also removes item frames, minecarts and armor stands."
+   ],
+   "related": [
+    "summon",
+    "damage"
+   ]
+  },
+  {
+   "name": "damage",
+   "cat": "players",
+   "op": 2,
+   "desc": "Deals damage to a player or mob.",
+   "tasks": [
+    "hurt",
+    "damage player",
+    "test armor"
+   ],
+   "args": {
+    "target": "Who|One player or mob",
+    "amount": "How much|Damage in half hearts"
+   },
+   "ex": [
+    [
+     "/damage @s 4",
+     "Two hearts of damage"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "kill",
+    "effect"
+   ]
+  },
+  {
+   "name": "attribute",
+   "cat": "players",
+   "op": 2,
+   "desc": "Reads or changes attributes like max health, size or speed.",
+   "tasks": [
+    "more health",
+    "bigger player",
+    "change size",
+    "max health",
+    "jump higher",
+    "scale"
+   ],
+   "args": {
+    "target": "Who|One player or mob",
+    "attribute": "Which attribute|Like minecraft:scale or minecraft:max_health",
+    "value": "New base value|A number"
+   },
+   "ex": [
+    [
+     "/attribute @s scale base set 2",
+     "You become twice as big"
+    ],
+    [
+     "/attribute @s max_health base set 40",
+     "20 hearts"
+    ],
+    [
+     "/attribute @s scale base reset",
+     "Normal size again"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "effect"
+   ]
+  },
+  {
+   "name": "recipe",
+   "cat": "players",
+   "op": 2,
+   "desc": "Unlocks or locks recipes in the recipe book.",
+   "tasks": [
+    "unlock recipes",
+    "all recipes",
+    "recipe book"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/recipe give @s *",
+     "Unlocks every recipe"
+    ],
+    [
+     "/recipe take @s *",
+     "Locks them all again"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "advancement"
+   ]
+  },
+  {
+   "name": "advancement",
+   "cat": "players",
+   "op": 2,
+   "desc": "Grants or revokes advancements.",
+   "tasks": [
+    "give advancement",
+    "unlock advancements",
+    "reset advancements"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/advancement grant @s everything",
+     "Grants every advancement"
+    ],
+    [
+     "/advancement revoke @s everything",
+     "Resets all of them"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "recipe"
+   ]
+  },
+  {
+   "name": "defaultgamemode",
+   "cat": "players",
+   "op": 2,
+   "desc": "Sets the game mode new players get when they join.",
+   "tasks": [
+    "default game mode",
+    "new players creative"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/defaultgamemode survival",
+     "New players start in Survival"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "gamemode"
+   ]
+  },
+  {
+   "name": "spectate",
+   "cat": "players",
+   "op": 2,
+   "desc": "Lets a spectator see through a player's or mob's eyes.",
+   "tasks": [
+    "watch player",
+    "spectate player",
+    "camera"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/spectate Steve",
+     "Watch Steve (you must be in Spectator)"
+    ],
+    [
+     "/spectate",
+     "Stop watching"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "gamemode",
+    "tp"
+   ]
+  },
+  {
+   "name": "teleport",
+   "cat": "moving",
+   "op": 2,
+   "desc": "Moves players or mobs to a place or to someone else.",
+   "tasks": [
+    "teleport",
+    "tp to player",
+    "tp to coordinates",
+    "go to a friend",
+    "bring player to me",
+    "teleport home"
+   ],
+   "args": {
+    "targets": "Who moves|Leave it out to move yourself",
+    "destination": "To whom|A player or mob to move to",
+    "location": "To where|Coordinates. ~ means 'same as now', ^ is relative to where you look",
+    "rotation": "Facing|Turn left/right and up/down"
+   },
+   "ex": [
+    [
+     "/tp @s Steve",
+     "You to Steve"
+    ],
+    [
+     "/tp Steve @s",
+     "Steve to you"
+    ],
+    [
+     "/tp 0 100 0",
+     "To these coordinates"
+    ],
+    [
+     "/tp ~ ~10 ~",
+     "10 blocks up"
+    ]
+   ],
+   "notes": [
+    "/tp is the short form."
+   ],
+   "related": [
+    "spreadplayers",
+    "spawnpoint",
+    "rotate"
+   ],
+   "popular": "Teleport to a friend"
+  },
+  {
+   "name": "spreadplayers",
+   "cat": "moving",
+   "op": 2,
+   "desc": "Spreads players randomly over an area.",
+   "tasks": [
+    "random teleport",
+    "spread players",
+    "rtp"
+   ],
+   "args": {
+    "center": "Center|X and Z of the middle",
+    "spreadDistance": "Gap|Minimum blocks between players",
+    "maxRange": "Range|How far from the center"
+   },
+   "ex": [
+    [
+     "/spreadplayers 0 0 50 500 false @a",
+     "Everyone somewhere within 500 blocks"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "teleport"
+   ]
+  },
+  {
+   "name": "rotate",
+   "cat": "moving",
+   "op": 2,
+   "desc": "Turns a player or mob to face a direction or a target.",
+   "tasks": [
+    "turn player",
+    "look at",
+    "face"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/rotate @s 90 0",
+     "Look west"
+    ],
+    [
+     "/rotate @s facing entity @p",
+     "Look at the nearest player"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "teleport"
+   ]
+  },
+  {
+   "name": "ride",
+   "cat": "moving",
+   "op": 2,
+   "desc": "Makes a player or mob ride another one.",
+   "tasks": [
+    "ride mob",
+    "mount",
+    "dismount"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/ride @s mount @e[type=pig,limit=1,sort=nearest]",
+     "Ride the nearest pig"
+    ],
+    [
+     "/ride @s dismount",
+     "Get off"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "summon"
+   ]
+  },
+  {
+   "name": "summon",
+   "cat": "entities",
+   "op": 2,
+   "desc": "Spawns a mob or other entity.",
+   "tasks": [
+    "spawn mob",
+    "summon",
+    "spawn a villager",
+    "spawn a horse",
+    "lightning",
+    "spawn wither"
+   ],
+   "args": {
+    "entity": "Which entity|Like minecraft:villager",
+    "pos": "Where|Leave it out for where you stand",
+    "nbt": "Extras|Data in { }, like {NoAI:1b}"
+   },
+   "ex": [
+    [
+     "/summon villager",
+     "A villager next to you"
+    ],
+    [
+     "/summon lightning_bolt ~ ~ ~5",
+     "Lightning 5 blocks away"
+    ],
+    [
+     "/summon zombie ~ ~ ~ {IsBaby:1b}",
+     "A baby zombie"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "kill",
+    "data",
+    "ride"
+   ]
+  },
+  {
+   "name": "data",
+   "cat": "entities",
+   "op": 2,
+   "desc": "Reads or changes the hidden data of mobs, blocks and items.",
+   "tasks": [
+    "entity data",
+    "nbt",
+    "read data",
+    "change mob data"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/data get entity @s Health",
+     "Shows your health"
+    ],
+    [
+     "/data merge entity @e[type=zombie,limit=1,sort=nearest] {NoAI:1b}",
+     "Freezes the nearest zombie"
+    ]
+   ],
+   "notes": [
+    "Wrong data can break mobs or blocks."
+   ],
+   "related": [
+    "summon",
+    "item"
+   ]
+  },
+  {
+   "name": "tag",
+   "cat": "entities",
+   "op": 2,
+   "desc": "Adds or removes labels on players and mobs, for use in selectors.",
+   "tasks": [
+    "tag entity",
+    "label mob",
+    "add tag"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/tag @s add builder",
+     "You get the 'builder' tag"
+    ],
+    [
+     "/kill @e[tag=old]",
+     "Uses a tag in a selector"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "team",
+    "scoreboard"
+   ]
+  },
+  {
+   "name": "team",
+   "cat": "entities",
+   "op": 2,
+   "desc": "Creates teams with colors, friendly fire rules and name tag settings.",
+   "tasks": [
+    "teams",
+    "team color",
+    "no friendly fire",
+    "hide name tags"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/team add red",
+     "Creates team 'red'"
+    ],
+    [
+     "/team modify red color red",
+     "Red names"
+    ],
+    [
+     "/team join red Steve",
+     "Steve joins red"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "tag",
+    "scoreboard",
+    "teammsg"
+   ]
+  },
+  {
+   "name": "item",
+   "cat": "entities",
+   "op": 2,
+   "desc": "Puts items into or changes items in slots of players, mobs and containers.",
+   "tasks": [
+    "put item in slot",
+    "change armor",
+    "replace item",
+    "fill chest"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/item replace entity @s armor.head with carved_pumpkin",
+     "Pumpkin on your head"
+    ],
+    [
+     "/item replace block ~ ~-1 ~ container.0 with diamond 64",
+     "Diamonds into the chest below you"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "give",
+    "loot"
+   ]
+  },
+  {
+   "name": "loot",
+   "cat": "entities",
+   "op": 2,
+   "desc": "Drops or gives the loot of a mob, block or loot table.",
+   "tasks": [
+    "loot table",
+    "get mob drops",
+    "test loot"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/loot give @s kill @e[type=zombie,limit=1,sort=nearest]",
+     "What the nearest zombie would drop"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "give",
+    "item"
+   ]
+  },
+  {
+   "name": "setblock",
+   "cat": "building",
+   "op": 2,
+   "desc": "Places one block.",
+   "tasks": [
+    "place block",
+    "set block",
+    "change a block"
+   ],
+   "args": {
+    "pos": "Where|Coordinates",
+    "block": "Which block|Like stone or oak_stairs[facing=north]"
+   },
+   "ex": [
+    [
+     "/setblock ~ ~-1 ~ diamond_block",
+     "Diamond block under you"
+    ],
+    [
+     "/setblock ~ ~ ~ air destroy",
+     "Breaks the block like a player"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "fill",
+    "clone"
+   ]
+  },
+  {
+   "name": "fill",
+   "cat": "building",
+   "op": 2,
+   "desc": "Fills an area with blocks.",
+   "tasks": [
+    "fill area",
+    "clear area",
+    "make a box",
+    "replace blocks",
+    "build a wall",
+    "hollow box"
+   ],
+   "args": {
+    "from": "First corner|Coordinates of one corner",
+    "to": "Other corner|Coordinates of the opposite corner",
+    "block": "Which block|The block to fill with"
+   },
+   "ex": [
+    [
+     "/fill ~-5 ~ ~-5 ~5 ~5 ~5 air",
+     "Clears an 11 × 6 × 11 area around you"
+    ],
+    [
+     "/fill ~-3 ~ ~-3 ~3 ~4 ~3 glass hollow",
+     "A glass box with air inside"
+    ],
+    [
+     "/fill ~-10 ~-1 ~-10 ~10 ~-1 ~10 grass_block replace dirt",
+     "Dirt to grass under you"
+    ]
+   ],
+   "notes": [
+    "Up to 32768 blocks at once."
+   ],
+   "related": [
+    "setblock",
+    "clone",
+    "fillbiome"
+   ]
+  },
+  {
+   "name": "clone",
+   "cat": "building",
+   "op": 2,
+   "desc": "Copies blocks from one place to another.",
+   "tasks": [
+    "copy blocks",
+    "copy a building",
+    "duplicate"
+   ],
+   "args": {
+    "begin": "First corner|Of the area to copy",
+    "end": "Other corner|Of the area to copy",
+    "destination": "Where to|The lowest corner of the copy"
+   },
+   "ex": [
+    [
+     "/clone 0 64 0 10 70 10 100 64 100",
+     "Copies the area to 100 64 100"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "fill",
+    "place"
+   ]
+  },
+  {
+   "name": "place",
+   "cat": "building",
+   "op": 2,
+   "desc": "Places a structure, feature, jigsaw or template.",
+   "tasks": [
+    "place structure",
+    "spawn a village",
+    "place tree",
+    "place feature"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/place structure village_plains",
+     "A plains village here"
+    ],
+    [
+     "/place feature oak",
+     "An oak tree here"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "locate",
+    "clone"
+   ]
+  },
+  {
+   "name": "particle",
+   "cat": "building",
+   "op": 2,
+   "desc": "Shows particles.",
+   "tasks": [
+    "particles",
+    "show particles",
+    "effects"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/particle heart ~ ~2 ~",
+     "Hearts above you"
+    ],
+    [
+     "/particle flame ~ ~1 ~ 0.5 0.5 0.5 0 50",
+     "A burst of flames"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "playsound"
+   ]
+  },
+  {
+   "name": "playsound",
+   "cat": "building",
+   "op": 2,
+   "desc": "Plays a sound for players.",
+   "tasks": [
+    "play sound",
+    "sound effect"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/playsound entity.experience_orb.pickup master @s",
+     "The XP pickup sound"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "stopsound",
+    "particle"
+   ]
+  },
+  {
+   "name": "stopsound",
+   "cat": "building",
+   "op": 2,
+   "desc": "Stops sounds that are playing.",
+   "tasks": [
+    "stop sound",
+    "stop music"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/stopsound @s",
+     "Stops all sounds for you"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "playsound"
+   ]
+  },
+  {
+   "name": "locate",
+   "cat": "finding",
+   "op": 2,
+   "desc": "Finds the nearest structure, biome or point of interest.",
+   "tasks": [
+    "find village",
+    "find stronghold",
+    "find biome",
+    "find ancient city",
+    "where is",
+    "nearest structure"
+   ],
+   "args": {
+    "structure": "Which structure|Like minecraft:village_plains or #village for any village",
+    "biome": "Which biome|Like minecraft:cherry_grove"
+   },
+   "ex": [
+    [
+     "/locate structure #village",
+     "The nearest village"
+    ],
+    [
+     "/locate structure stronghold",
+     "The nearest stronghold"
+    ],
+    [
+     "/locate biome cherry_grove",
+     "The nearest cherry grove"
+    ]
+   ],
+   "notes": [
+    "Click the coordinates in chat to teleport (with commands on)."
+   ],
+   "related": [
+    "teleport",
+    "place"
+   ],
+   "popular": "Find the nearest village"
+  },
+  {
+   "name": "seed",
+   "cat": "finding",
+   "op": 2,
+   "desc": "Shows the world's seed.",
+   "tasks": [
+    "world seed",
+    "seed",
+    "copy seed"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/seed",
+     "Shows the seed, click it to copy"
+    ]
+   ],
+   "notes": [
+    "In singleplayer you can use it without commands on."
+   ],
+   "related": [
+    "locate"
+   ]
+  },
+  {
+   "name": "msg",
+   "cat": "chat",
+   "op": 0,
+   "desc": "Sends a private message to a player.",
+   "tasks": [
+    "private message",
+    "whisper",
+    "dm"
+   ],
+   "args": {
+    "targets": "To whom|A player",
+    "message": "Message|Your text"
+   },
+   "ex": [
+    [
+     "/msg Steve hi!",
+     "Only Steve sees it"
+    ]
+   ],
+   "notes": [
+    "/tell and /w do the same."
+   ],
+   "related": [
+    "say",
+    "teammsg"
+   ]
+  },
+  {
+   "name": "say",
+   "cat": "chat",
+   "op": 2,
+   "desc": "Sends a message to everyone, with your name in [brackets].",
+   "tasks": [
+    "broadcast",
+    "announce"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/say Server restarts in 5 minutes",
+     "Everyone sees it"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "tellraw",
+    "title",
+    "msg"
+   ]
+  },
+  {
+   "name": "me",
+   "cat": "chat",
+   "op": 0,
+   "desc": "Writes a message about yourself: * Steve waves.",
+   "tasks": [
+    "emote",
+    "action message"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/me waves",
+     "* Steve waves"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "say"
+   ]
+  },
+  {
+   "name": "teammsg",
+   "cat": "chat",
+   "op": 0,
+   "desc": "Sends a message only to your team.",
+   "tasks": [
+    "team chat",
+    "team message"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/tm on my way",
+     "Only your team sees it"
+    ]
+   ],
+   "notes": [
+    "/tm is the short form."
+   ],
+   "related": [
+    "team",
+    "msg"
+   ]
+  },
+  {
+   "name": "tellraw",
+   "cat": "chat",
+   "op": 2,
+   "desc": "Sends a formatted message with colors, links and hover text.",
+   "tasks": [
+    "colored message",
+    "clickable message",
+    "json text"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/tellraw @a {\"text\":\"Hello\",\"color\":\"gold\"}",
+     "Gold 'Hello' for everyone"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "title",
+    "say"
+   ]
+  },
+  {
+   "name": "title",
+   "cat": "chat",
+   "op": 2,
+   "desc": "Shows big text in the middle of the screen or above the hotbar.",
+   "tasks": [
+    "title",
+    "big text",
+    "action bar message",
+    "subtitle"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/title @a title {\"text\":\"Welcome!\"}",
+     "Big 'Welcome!' for everyone"
+    ],
+    [
+     "/title @s actionbar {\"text\":\"Hi\"}",
+     "Small text above the hotbar"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "tellraw",
+    "bossbar"
+   ]
+  },
+  {
+   "name": "list",
+   "cat": "chat",
+   "op": 0,
+   "desc": "Lists the players who are online.",
+   "tasks": [
+    "who is online",
+    "player list",
+    "online players"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/list",
+     "Names and count of online players"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "msg"
+   ]
+  },
+  {
+   "name": "help",
+   "cat": "chat",
+   "op": 0,
+   "desc": "Lists commands or shows how one is written.",
+   "tasks": [
+    "help",
+    "command list"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/help give",
+     "How /give is written"
+    ]
+   ],
+   "notes": [
+    "Meepedia shows the same with explanations."
+   ],
+   "related": []
+  },
+  {
+   "name": "trigger",
+   "cat": "chat",
+   "op": 0,
+   "desc": "Lets players without commands change a special scoreboard objective.",
+   "tasks": [
+    "trigger",
+    "map trigger"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/trigger menu",
+     "Used by maps and datapacks"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "scoreboard"
+   ]
+  },
+  {
+   "name": "random",
+   "cat": "chat",
+   "op": 0,
+   "desc": "Rolls a random number.",
+   "tasks": [
+    "dice",
+    "random number",
+    "roll"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/random roll 1..6",
+     "Roll a die, everyone sees it"
+    ],
+    [
+     "/random value 1..100",
+     "A number only you see"
+    ]
+   ],
+   "notes": [],
+   "related": []
+  },
+  {
+   "name": "bossbar",
+   "cat": "chat",
+   "op": 2,
+   "desc": "Creates and controls boss bars at the top of the screen.",
+   "tasks": [
+    "boss bar",
+    "progress bar"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/bossbar add timer \"Event\"",
+     "Creates a bar named Event"
+    ],
+    [
+     "/bossbar set timer players @a",
+     "Shows it to everyone"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "title",
+    "scoreboard"
+   ]
+  },
+  {
+   "name": "op",
+   "cat": "server",
+   "op": 3,
+   "desc": "Makes a player an operator: they can use commands.",
+   "tasks": [
+    "make admin",
+    "op player",
+    "give permissions"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/op Steve",
+     "Steve can now use commands"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "deop",
+    "whitelist"
+   ]
+  },
+  {
+   "name": "deop",
+   "cat": "server",
+   "op": 3,
+   "desc": "Takes operator rights away from a player.",
+   "tasks": [
+    "remove admin",
+    "deop"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/deop Steve",
+     "Steve can't use commands anymore"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "op"
+   ]
+  },
+  {
+   "name": "kick",
+   "cat": "server",
+   "op": 3,
+   "desc": "Kicks a player off the server.",
+   "tasks": [
+    "kick player"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/kick Steve Please calm down",
+     "Kicks Steve with a reason"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "ban"
+   ]
+  },
+  {
+   "name": "ban",
+   "cat": "server",
+   "op": 3,
+   "desc": "Bans a player from the server.",
+   "tasks": [
+    "ban player"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/ban Steve Griefing",
+     "Steve can't join anymore"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "pardon",
+    "kick",
+    "ban-ip"
+   ]
+  },
+  {
+   "name": "ban-ip",
+   "cat": "server",
+   "op": 3,
+   "desc": "Bans an IP address from the server.",
+   "tasks": [
+    "ip ban"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/ban-ip Steve",
+     "Bans the IP Steve uses"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "pardon-ip",
+    "ban"
+   ]
+  },
+  {
+   "name": "banlist",
+   "cat": "server",
+   "op": 3,
+   "desc": "Lists banned players and IPs.",
+   "tasks": [
+    "ban list",
+    "who is banned"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/banlist",
+     "Shows all bans"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "ban"
+   ]
+  },
+  {
+   "name": "pardon",
+   "cat": "server",
+   "op": 3,
+   "desc": "Unbans a player.",
+   "tasks": [
+    "unban"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/pardon Steve",
+     "Steve can join again"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "ban"
+   ]
+  },
+  {
+   "name": "pardon-ip",
+   "cat": "server",
+   "op": 3,
+   "desc": "Unbans an IP address.",
+   "tasks": [
+    "unban ip"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/pardon-ip 1.2.3.4",
+     "Unbans this IP"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "ban-ip"
+   ]
+  },
+  {
+   "name": "whitelist",
+   "cat": "server",
+   "op": 3,
+   "desc": "Only lets listed players join.",
+   "tasks": [
+    "whitelist",
+    "allow list",
+    "private server"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/whitelist add Steve",
+     "Steve may join"
+    ],
+    [
+     "/whitelist on",
+     "Only listed players may join"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "op",
+    "kick"
+   ]
+  },
+  {
+   "name": "publish",
+   "cat": "server",
+   "op": 4,
+   "desc": "Opens your singleplayer world to LAN.",
+   "tasks": [
+    "open to lan",
+    "lan"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/publish true survival",
+     "Open to LAN with commands on"
+    ]
+   ],
+   "notes": [],
+   "related": []
+  },
+  {
+   "name": "save-all",
+   "cat": "server",
+   "op": 4,
+   "desc": "Saves the world right now.",
+   "tasks": [
+    "save world",
+    "save now"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/save-all",
+     "Saves everything"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "save-off",
+    "save-on"
+   ]
+  },
+  {
+   "name": "save-off",
+   "cat": "server",
+   "op": 4,
+   "desc": "Stops automatic saving (for backups).",
+   "tasks": [
+    "turn off autosave"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/save-off",
+     "No more automatic saves"
+    ]
+   ],
+   "notes": [
+    "Turn it back on with /save-on."
+   ],
+   "related": [
+    "save-on",
+    "save-all"
+   ]
+  },
+  {
+   "name": "save-on",
+   "cat": "server",
+   "op": 4,
+   "desc": "Turns automatic saving back on.",
+   "tasks": [
+    "turn on autosave"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/save-on",
+     "Automatic saves again"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "save-off"
+   ]
+  },
+  {
+   "name": "stop",
+   "cat": "server",
+   "op": 4,
+   "desc": "Saves and stops the server.",
+   "tasks": [
+    "stop server",
+    "shutdown"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/stop",
+     "The server shuts down"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "save-all"
+   ]
+  },
+  {
+   "name": "setidletimeout",
+   "cat": "server",
+   "op": 3,
+   "desc": "Kicks players who are away for too long.",
+   "tasks": [
+    "afk kick",
+    "idle timeout"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/setidletimeout 15",
+     "Kick after 15 minutes away"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "kick"
+   ]
+  },
+  {
+   "name": "transfer",
+   "cat": "server",
+   "op": 3,
+   "desc": "Sends a player to another server.",
+   "tasks": [
+    "move to server",
+    "transfer player"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/transfer play.example.com 25565 Steve",
+     "Sends Steve to another server"
+    ]
+   ],
+   "notes": [],
+   "related": []
+  },
+  {
+   "name": "reload",
+   "cat": "server",
+   "op": 2,
+   "desc": "Reloads data packs, recipes, loot tables and functions.",
+   "tasks": [
+    "reload datapacks",
+    "reload"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/reload",
+     "Reloads all data packs"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "datapack",
+    "function"
+   ]
+  },
+  {
+   "name": "datapack",
+   "cat": "server",
+   "op": 2,
+   "desc": "Turns data packs on and off.",
+   "tasks": [
+    "enable datapack",
+    "data packs"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/datapack list",
+     "All data packs"
+    ],
+    [
+     "/datapack disable \"file/mypack\"",
+     "Turns a pack off"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "reload"
+   ]
+  },
+  {
+   "name": "execute",
+   "cat": "technical",
+   "op": 2,
+   "desc": "Runs another command as someone else, somewhere else, or only if something is true.",
+   "tasks": [
+    "run command as",
+    "run at position",
+    "if block",
+    "conditional command"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/execute as @a at @s run particle heart ~ ~2 ~",
+     "Hearts above every player"
+    ],
+    [
+     "/execute if block ~ ~-1 ~ diamond_block run say Diamond!",
+     "Only if you stand on diamond"
+    ]
+   ],
+   "notes": [
+    "The most powerful command: used by maps and data packs."
+   ],
+   "related": [
+    "function",
+    "scoreboard",
+    "tag"
+   ]
+  },
+  {
+   "name": "scoreboard",
+   "cat": "technical",
+   "op": 2,
+   "desc": "Keeps scores and shows them in the sidebar or tab list.",
+   "tasks": [
+    "scoreboard",
+    "show deaths",
+    "count kills",
+    "sidebar"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/scoreboard objectives add deaths deathCount",
+     "Counts deaths"
+    ],
+    [
+     "/scoreboard objectives setdisplay sidebar deaths",
+     "Shows them on the right"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "trigger",
+    "team",
+    "execute"
+   ]
+  },
+  {
+   "name": "function",
+   "cat": "technical",
+   "op": 2,
+   "desc": "Runs a function from a data pack.",
+   "tasks": [
+    "run function",
+    "datapack function"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/function mypack:start",
+     "Runs the start function of mypack"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "schedule",
+    "execute",
+    "reload"
+   ]
+  },
+  {
+   "name": "schedule",
+   "cat": "technical",
+   "op": 2,
+   "desc": "Runs a function later.",
+   "tasks": [
+    "delay command",
+    "run later",
+    "timer"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/schedule function mypack:end 10s",
+     "Runs it in 10 seconds"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "function"
+   ]
+  },
+  {
+   "name": "return",
+   "cat": "technical",
+   "op": 2,
+   "desc": "Ends a function and returns a value.",
+   "tasks": [
+    "return value"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/return 1",
+     "Returns 1"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "function"
+   ]
+  },
+  {
+   "name": "debug",
+   "cat": "technical",
+   "op": 3,
+   "desc": "Records performance data.",
+   "tasks": [
+    "profiling",
+    "debug"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/debug start",
+     "Starts recording"
+    ],
+    [
+     "/debug stop",
+     "Stops and saves a report"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "perf",
+    "jfr"
+   ]
+  },
+  {
+   "name": "perf",
+   "cat": "technical",
+   "op": 4,
+   "desc": "Records 10 seconds of performance data.",
+   "tasks": [
+    "lag test",
+    "performance"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/perf start",
+     "Starts a 10-second recording"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "debug",
+    "jfr"
+   ]
+  },
+  {
+   "name": "jfr",
+   "cat": "technical",
+   "op": 4,
+   "desc": "Starts or stops a Java Flight Recorder profile.",
+   "tasks": [
+    "java profiler"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/jfr start",
+     "Starts profiling"
+    ]
+   ],
+   "notes": [],
+   "related": [
+    "perf"
+   ]
+  },
+  {
+   "name": "waypoint",
+   "cat": "technical",
+   "op": 2,
+   "desc": "Changes how players show up on the locator bar.",
+   "tasks": [
+    "locator bar",
+    "waypoint color"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/waypoint modify Steve color red",
+     "Steve is red on the locator bar"
+    ]
+   ],
+   "notes": [],
+   "related": []
+  },
+  {
+   "name": "dialog",
+   "cat": "technical",
+   "op": 2,
+   "desc": "Shows a dialog window from a data pack.",
+   "tasks": [
+    "dialog",
+    "popup"
+   ],
+   "args": {},
+   "ex": [
+    [
+     "/dialog clear @s",
+     "Closes open dialogs"
+    ]
+   ],
+   "notes": [],
+   "related": []
+  },
+  {
+   "name": "test",
+   "cat": "technical",
+   "op": 2,
+   "desc": "Runs game tests (for developers).",
+   "tasks": [
+    "game test"
+   ],
+   "args": {},
+   "ex": [],
+   "notes": [],
+   "related": []
+  }
+ ]
+}

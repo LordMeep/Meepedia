@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.lordmeep.meepedia.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ChannelMixin",
+    "SoundEngineMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
