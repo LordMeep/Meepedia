@@ -22,6 +22,6 @@
     "fabric-api": "*",
     "minecraft": "~26.3",
     "java": ">=25",
-    "meepos": ">=1.63.16"
+    "meepos": ">=1.0.0"
   }
 }
